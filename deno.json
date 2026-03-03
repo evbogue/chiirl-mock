@@ -1,0 +1,6 @@
+{
+  "imports": {
+    "hono": "npm:hono",
+    "hono/deno": "npm:hono/deno"
+  }
+}

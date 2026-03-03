@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHIIRL — What's Happening</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/2.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/2.3.2/css/bootstrap-responsive.min.css">
+
+  <style>
+    body { background-color: #f5f5f5; }
+
+    .navbar .brand {
+      font-size: 20px; font-weight: bold; letter-spacing: 1px;
+      color: #fff !important; text-shadow: 0 -1px 0 rgba(0,0,0,.25);
+    }
+
+    .hero-unit {
+      margin: 0; border-radius: 0; background-color: #222;
+      color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.5);
+      border-bottom: 3px solid #0069d6; padding: 0;
+      overflow: hidden;
+    }
+    .hero-unit h1 {
+      color: #fff; font-size: 52px; line-height: 1;
+      margin-bottom: 4px; letter-spacing: -1px;
+    }
+    .hero-unit p { color: #aaa; font-size: 15px; margin: 0; }
+
+
+
+    .date-heading {
+      background: #e4e4e4; border: 1px solid #ccc;
+      border-left: 4px solid #0088cc; padding: 6px 12px;
+      margin: 18px 0 10px; border-radius: 3px;
+    }
+    .date-heading h4 {
+      margin: 0; font-size: 13px; font-weight: bold;
+      text-transform: uppercase; color: #444; letter-spacing: 0.05em;
+    }
+
+    .event-row {
+      background: #fff; border: 1px solid #ddd; border-radius: 4px;
+      margin-bottom: 10px; overflow: hidden;
+      -webkit-box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .event-row:hover {
+      border-color: #0088cc;
+      -webkit-box-shadow: 0 1px 4px rgba(0,136,204,0.25);
+      box-shadow: 0 1px 4px rgba(0,136,204,0.25);
+    }
+    .event-row .info-cell { padding: 14px 18px; }
+    .event-row .info-cell h4 { margin: 0 0 4px; font-size: 16px; color: #333; }
+    .event-row .info-cell .ev-meta { font-size: 12px; color: #777; margin-bottom: 6px; }
+    .event-row .info-cell p { font-size: 13px; color: #555; margin-bottom: 10px; line-height: 1.45; }
+
+    .sidebar-box { margin-bottom: 18px; }
+    .sidebar-box .box-heading {
+      background: #f0f0f0; border: 1px solid #ddd; border-bottom: none;
+      padding: 8px 12px; border-radius: 4px 4px 0 0;
+    }
+    .sidebar-box .box-heading h5 {
+      margin: 0; font-size: 13px; font-weight: bold;
+      text-transform: uppercase; letter-spacing: 0.05em; color: #444;
+    }
+    .sidebar-box .box-body {
+      border: 1px solid #ddd; border-radius: 0 0 4px 4px;
+      padding: 12px; background: #fff;
+    }
+
+    footer {
+      background: #222; color: #888; text-align: center;
+      padding: 16px; font-size: 12px; margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar navbar-inverse navbar-fixed-top">
+  <div class="navbar-inner">
+    <div class="container">
+      <button type="button" class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse">
+        <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+      </button>
+      <a class="brand" href="#">CHIIRL</a>
+      <div class="nav-collapse collapse">
+        <ul class="nav"><li class="active"><a href="#">Events</a></li></ul>
+        <ul class="nav pull-right">
+          <li><a href="#" data-toggle="modal" data-target="#aboutModal">About</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<div style="padding-top:40px;"></div>
+
+<!-- Hero -->
+<div class="hero-unit">
+    <div style="display:flex; align-items:center; gap:0; overflow:hidden;">
+    <img src="/logo.png" alt="CHIIRL" style="height:240px; width:auto; flex-shrink:0; display:block;">
+      <div style="padding: 20px 24px; min-width:0;">
+        <h1 style="margin:0 0 6px; white-space:nowrap;">CHIIRL</h1>
+        <p style="margin:0; white-space:nowrap;">The Top Tech &amp; Startup Events in Chicago</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div style="padding: 12px 0 0;">
+  <div class="container">
+    <div class="dropdown">
+      <button class="btn btn-small dropdown-toggle" data-toggle="dropdown" id="cat-label">
+        All Events <span class="caret"></span>
+      </button>
+      <ul class="dropdown-menu" id="cat-menu">
+        <li><a href="javascript:void(0)" data-cat="all" data-label="All Events">All Events</a></li>
+        <li class="divider"></li>
+        <li><a href="javascript:void(0)" data-cat="ai" data-label="AI &amp; Machine Learning">AI &amp; Machine Learning</a></li>
+        <li><a href="javascript:void(0)" data-cat="hardtech" data-label="HardTech &amp; Manufacturing">HardTech &amp; Manufacturing</a></li>
+        <li><a href="javascript:void(0)" data-cat="hackerspace" data-label="Hackerspace &amp; Open Source">Hackerspace &amp; Open Source</a></li>
+        <li><a href="javascript:void(0)" data-cat="founders" data-label="Founders &amp; Investors">Founders &amp; Investors</a></li>
+        <li><a href="javascript:void(0)" data-cat="women-in-tech" data-label="Women in Tech">Women in Tech</a></li>
+        <li><a href="javascript:void(0)" data-cat="networking" data-label="Networking &amp; Community">Networking &amp; Community</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Page Body -->
+<div style="padding-top:20px; padding-bottom:40px;">
+  <div class="container">
+    <div class="row">
+
+      <!-- Events Feed -->
+      <div class="span8" id="events-feed">
+
+        <!-- MON MAR 2 -->
+        <div class="date-heading"><h4>Monday, March 2</h4></div>
+
+        <div class="event-row" data-cat="hackerspace">
+          
+            <div class="info-cell">
+              <span class="label label-inverse">Hackerspace</span>
+              <h4>NERP is not exclusively Raspberry Pi</h4>
+              <div class="ev-meta">7:00 PM – 9:00 PM &nbsp;&bull;&nbsp; Pumping Station One, 3519 N Elston Ave</div>
+              <p>The small computer and embedded systems interest group at Chicago's oldest hackerspace. Discussion-driven: open source hardware, electronic sensing, early history of computing, and the Raspberry Pi and friends. Free and open to the public.</p>
+              <a href="#" class="btn btn-primary btn-small">RSVP</a>
+            </div>
+          
+        </div>
+
+        <!-- TUE MAR 3 -->
+        <div class="date-heading"><h4>Tuesday, March 3</h4></div>
+
+        <div class="event-row" data-cat="ai">
+          
+            <div class="info-cell">
+              <span class="label label-info">AI &amp; ML</span>
+              <h4>CHICAGO: Detecting Errors Early with LangSmith</h4>
+              <div class="ev-meta">6:00 PM – 8:00 PM &nbsp;&bull;&nbsp; The Old Post Office, 433 W Van Buren St</div>
+              <p>A practical evening on building production-ready AI apps with LangChain. Speaker Emilio Navarro (Lead Agent Engineer @ Focused) walks through a real production incident and how LangSmith observability would have caught it sooner. Food and drinks included. Registration required — check in with security on arrival.</p>
+              <a href="#" class="btn btn-primary btn-small">RSVP</a>
+            </div>
+          
+        </div>
+
+        <!-- WED MAR 4 -->
+        <div class="date-heading"><h4>Wednesday, March 4</h4></div>
+
+        <div class="event-row" data-cat="hackerspace">
+          
+            <div class="info-cell">
+              <span class="label label-inverse">Hackerspace</span>
+              <h4>Open House &amp; Member Meeting — Pumping Station One</h4>
+              <div class="ev-meta">8:00 PM – 9:00 PM &nbsp;&bull;&nbsp; Pumping Station One: Lounge, 3519 N. Elston Ave</div>
+              <p>Weekly open house at PS1 — tours, new member sign-ups, and open Q&A. Best first stop if you've been curious about the space.</p>
+              <a href="#" class="btn btn-primary btn-small">RSVP</a>
+            </div>
+          
+        </div>
+
+        <div class="event-row" data-cat="hackerspace">
+          
+            <div class="info-cell">
+              <span class="label label-inverse">Open Source</span>
+              <h4>NorthWest Chicagoland Linux User Group</h4>
+              <div class="ev-meta">1:00 PM – 2:30 PM &nbsp;&bull;&nbsp; Online</div>
+              <p>Monthly virtual meetup for the NW Chicagoland Linux community. Bring something fun or interesting to share. All experience levels welcome.</p>
+              <a href="#" class="btn btn-primary btn-small">RSVP</a>
+            </div>
+          
+        </div>
+
+        <div class="event-row" data-cat="women-in-tech">
+          
+            <div class="info-cell">
+              <span class="label label-warning">Women in Tech</span>
+              <h4>1871 International Women's Day Celebration</h4>
+              <div class="ev-meta">8:30 AM – 1:30 PM &nbsp;&bull;&nbsp; 1871, 167 N Green St</div>
+              <p>Half-day celebration of women in tech featuring an opening keynote, workshops, and a networking lunch. Keynote by Kikora N. Mason (VP Community, JP Morgan Chase). 1871 Members attend free.</p>
+              <a href="#" class="btn btn-primary btn-small">RSVP</a>
+            </div>
+          
+        </div>
+
+        <div class="event-row" data-cat="women-in-tech">
+          
+            <div class="info-cell">
+              <span class="label label-warning">Women in Tech</span>
+              <h4>Chicago Women Entrepreneurs Mastermind Meet Up</h4>
+              <div class="ev-meta">1:00 PM – 2:15 PM &nbsp;&bull;&nbsp; Maison Marcel, 3114 N Broadway St</div>
+              <p>Monthly mastermind for women building passion businesses. Hosted by EverBoss — expect real talk on business mindset, energetics, productivity, and finding your people. Come alone or with a friend.</p>
+              <a href="#" class="btn btn-primary btn-small">RSVP</a>
+            </div>
+          
+        </div>
+
+        <div class="event-row" data-cat="founders">
+          
+            <div class="info-cell">
+              <span class="label label-success">Founders</span>
+              <h4>From Dorm Room to $1B+ Outcomes: The Decisions That Matter Most</h4>
+              <div class="ev-meta">5:30 PM – 7:30 PM &nbsp;&bull;&nbsp; 1871, 167 N Green St</div>
+              <p>Part of 1871's Behind the Builder Series. Fireside with Bob Casey (Founder & CEO, Santa Barbara Management), hosted by Scott Holloway (Managing Partner, Starting Line). Covers scaling from $0 to $120M+ ARR, risk, focus, and governance. Public session 5:30 PM, happy hour to 7:30 PM. Acceptance-based.</p>
+              <a href="#" class="btn btn-primary btn-small">Request Invite</a>
+            </div>
+          
+        </div>
+
+        <div class="event-row" data-cat="ai">
+          
+            <div class="info-cell">
+              <span class="label label-info">AI &amp; ML</span>
+              <h4>UGLY TALK: AI for 2026 — Shaping the Future of Marketing</h4>
+              <div class="ev-meta">6:00 PM – 8:00 PM &nbsp;&bull;&nbsp; The Yard Fulton Market</div>
+              <p>Panel separating signal from AI marketing noise. Real operators share what actually works across content, performance, and brand. Moderated by Dan Salganik (VisualFizz). Approval-based attendance.</p>
+              <a href="#" class="btn btn-primary btn-small">RSVP</a>
+            </div>
+          
+        </div>
+
+        <div class="event-row" data-cat="hackerspace">
+          
+            <div class="info-cell">
+              <span class="label label-inverse">Hackerspace</span>
+              <h4>General Body Meeting and Open House — South Side Hackerspace</h4>
+              <div class="ev-meta">7:30 PM – 9:00 PM &nbsp;&bull;&nbsp; 1048 W 37th St #105</div>
+              <p>Weekly meeting at the South Side Hackerspace — agenda review, tours, new member sign-ups, and open Q&A. New or returning, everyone welcome.</p>
+              <a href="#" class="btn btn-primary btn-small">RSVP</a>
+            </div>
+          
+        </div>
+
+        <!-- THU MAR 5 -->
+        <div class="date-heading"><h4>Thursday, March 5</h4></div>
+
+        <div class="event-row" data-cat="women-in-tech">
+          
+            <div class="info-cell">
+              <span class="label label-warning">Women in Tech</span>
+              <h4>Midwest Women in Digital Health</h4>
+              <div class="ev-meta">8:30 AM – 1:00 PM &nbsp;&bull;&nbsp; Chicago (venue TBD)</div>
+              <p>PACE Healthcare Capital's annual gathering expands to the full Midwest — founders, operators, investors, and healthcare leaders exploring how digital health scales responsibly. Focus on AI adoption, healthcare systems, and durable growth.</p>
+              <a href="#" class="btn btn-primary btn-small">RSVP</a>
+            </div>
+          
+        </div>
+
+        <div class="event-row" data-cat="hardtech">
+          
+            <div class="info-cell">
+              <span class="label">HardTech</span>
+              <h4>mHUB HardTech Summit</h4>
+              <div class="ev-meta">2:00 PM – 7:00 PM &nbsp;&bull;&nbsp; 1623 W Fulton St</div>
+              <p>Premier gathering for builders of physical technologies — climate, energy, advanced manufacturing, medtech, and infrastructure. 30+ startup pitches, 3 panels, 40+ product demos, and a closing keynote with Larry Gies (Founder & CEO, Madison Industries). Ticket includes the Fourth Revolution Awards.</p>
+              <a href="#" class="btn btn-primary btn-small">RSVP</a>
+            </div>
+          
+        </div>
+
+        <div class="event-row" data-cat="networking">
+          
+            <div class="info-cell">
+              <span class="label label-success">Networking</span>
+              <h4>SameKind Chicago Product Dinner</h4>
+              <div class="ev-meta">6:30 PM – 9:00 PM &nbsp;&bull;&nbsp; Chicago (venue shared via WhatsApp)</div>
+              <p>Intimate product community dinner — come with one challenge or unexpected learning to share. Your ticket holds your seat; cover your own food and drinks. What's shared at the table stays at the table.</p>
+              <a href="#" class="btn btn-primary btn-small">RSVP</a>
+            </div>
+          
+        </div>
+
+        <div class="event-row" data-cat="hardtech">
+          
+            <div class="info-cell">
+              <span class="label">HardTech</span>
+              <h4>mHUB Fourth Revolution Awards</h4>
+              <div class="ev-meta">7:00 PM – 10:00 PM &nbsp;&bull;&nbsp; Venue West, 221 N Paulina St</div>
+              <p>Annual awards celebrating Midwest hardtech and industrial innovators. Cocktails at 7, remarks and award announcements at 8, dinner and networking until 10. Ticket includes the HardTech Summit earlier in the day.</p>
+              <a href="#" class="btn btn-primary btn-small">Get Tickets</a>
+            </div>
+          
+        </div>
+
+        <div class="event-row" data-cat="hackerspace">
+          
+            <div class="info-cell">
+              <span class="label label-inverse">Open Source</span>
+              <h4>Windy City Linux Users Group Meeting</h4>
+              <div class="ev-meta">7:30 PM – 11:00 PM &nbsp;&bull;&nbsp; Wendy's, 5472 N Harlem Ave</div>
+              <p>Monthly in-person gathering of the WCLUG on the first Thursday of each month. Open discussion, demos, and community. All experience levels welcome. Organised by Jim Mazurek.</p>
+              <a href="#" class="btn btn-primary btn-small">RSVP</a>
+            </div>
+          
+        </div>
+
+        <!-- FRI MAR 6 -->
+        <div class="date-heading"><h4>Friday, March 6</h4></div>
+
+        <div class="event-row" data-cat="founders">
+          
+            <div class="info-cell">
+              <span class="label label-success">Founders</span>
+              <h4>Chicago Booth Private Equity Conference 2026</h4>
+              <div class="ev-meta">8:00 AM – 5:00 PM &nbsp;&bull;&nbsp; Chicago (venue TBD)</div>
+              <p>25th annual conference from Chicago Booth's PE Group and Polsky Center. Keynotes from Bryan Cressey, Blair Jacobson, Marty Nesbitt, and Konstantin Sokolov. Panels on first-time funds, AI in portfolio operations, founder-owned businesses, and large-cap buyouts. Business professional attire.</p>
+              <a href="#" class="btn btn-primary btn-small">RSVP</a>
+            </div>
+          
+        </div>
+
+        <div class="event-row" data-cat="networking">
+          
+            <div class="info-cell">
+              <span class="label label-success">Networking</span>
+              <h4>SoHuman &amp; Worldcoin with Alex Nova</h4>
+              <div class="ev-meta">6:00 PM – 9:00 PM &nbsp;&bull;&nbsp; 406 N Sangamon St</div>
+              <p>An evening at the intersection of technology and humanity with the Worldcoin community. Mingle with pioneers and curious minds. Innovation, culture, and community.</p>
+              <a href="#" class="btn btn-primary btn-small">RSVP</a>
+            </div>
+          
+        </div>
+
+        <!-- SUN MAR 8 -->
+        <div class="date-heading"><h4>Sunday, March 8</h4></div>
+
+        <div class="event-row" data-cat="networking">
+          
+            <div class="info-cell">
+              <span class="label label-success">Networking</span>
+              <h4>TechWalk | Chicago, 3/8</h4>
+              <div class="ev-meta">10:00 AM – 11:00 AM &nbsp;&bull;&nbsp; Chicago (meeting spot TBD)</div>
+              <p>A different kind of networking — get outside, meet people from the tech and SaaS community, and take a leisurely walk through the park. A healthy alternative to happy hour. All are welcome.</p>
+              <a href="#" class="btn btn-primary btn-small">RSVP</a>
+            </div>
+          
+        </div>
+
+      </div><!-- /span8 -->
+
+      <!-- Sidebar -->
+      <div class="span4">
+        <div class="sidebar-box">
+          <div class="box-heading"><h5>About CHI IRL</h5></div>
+          <div class="box-body">
+            <p style="font-size:13px;color:#555;margin-bottom:10px;">Chicago In Real Life (CHI IRL) lists the top tech &amp; startup events in Chicago every week. Always free for the community.</p>
+            <p style="font-size:12px;color:#888;margin:0;">Text <strong>(312) 847-2515</strong> to subscribe to the weekly digest.</p>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /row -->
+  </div><!-- /container -->
+</div>
+
+<!-- Footer -->
+<footer>
+  <strong style="color:#ccc;">CHIIRL</strong> &mdash; Chicago's Tech &amp; Startup Event Feed &nbsp;|&nbsp; Data from <a href="https://chiirl.com" style="color:#aaa;">chiirl.com</a> &nbsp;|&nbsp; &copy; 2026
+</footer>
+
+<!-- About Modal -->
+<div id="aboutModal" class="modal hide fade" tabindex="-1" role="dialog">
+  <div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal">&times;</button>
+    <h3>About CHIIRL</h3>
+  </div>
+  <div class="modal-body">
+    <p><strong>CHIIRL</strong> (Chicago In Real Life) is a community-driven listing of the top tech &amp; startup events in Chicago.</p>
+    <p>Events are listed chronologically — no boosted posts, no sponsored placements. Always free for the community.</p>
+    <p>Text <strong>(312) 847-2515</strong> to receive the weekly events digest every Monday.</p>
+    <p><small class="muted">Data sourced from chiirl.com. Created by Arliss Banks, maintained by Hugo Seguin.</small></p>
+  </div>
+  <div class="modal-footer">
+    <button class="btn" data-dismiss="modal">Close</button>
+    <a href="https://chiirl.com" class="btn btn-primary" target="_blank">Visit chiirl.com</a>
+  </div>
+</div>
+
+<!-- JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/2.3.2/js/bootstrap.min.js"></script>
+
+<script>
+  $('#cat-menu a').on('click', function(e) {
+    e.preventDefault();
+    var cat = $(this).data('cat');
+    var label = $(this).data('label');
+
+    $('#cat-label').html(label + ' <span class="caret"></span>');
+
+    $('.event-row').each(function() {
+      $(this).toggle(cat === 'all' || $(this).data('cat') === cat);
+    });
+
+    $('.date-heading').each(function() {
+      var hasVisible = false;
+      $(this).nextUntil('.date-heading').each(function() {
+        if ($(this).hasClass('event-row') && $(this).is(':visible')) hasVisible = true;
+      });
+      $(this).toggle(hasVisible);
+    });
+  });
+</script>
+
+</body>
+</html>
